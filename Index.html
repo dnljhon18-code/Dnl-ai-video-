@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>DNL AI Video</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #0f172a, #111827, #1e1b4b);
+      color: white;
+      min-height: 100vh;
+    }
+
+    header {
+      padding: 20px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      color: #8b5cf6;
+    }
+
+    .logo span {
+      color: white;
+    }
+
+    .hero {
+      max-width: 900px;
+      margin: 70px auto 30px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 42px;
+      margin-bottom: 15px;
+    }
+
+    .hero h1 span {
+      color: #a78bfa;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+    .generator {
+      max-width: 800px;
+      margin: 30px auto;
+      padding: 25px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+    }
+
+    label {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+    textarea {
+      width: 100%;
+      height: 140px;
+      resize: none;
+      padding: 15px;
+      border-radius: 12px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: white;
+      font-size: 16px;
+      outline: none;
+    }
+
+    textarea:focus {
+      border-color: #8b5cf6;
+    }
+
+    .options {
+      display: flex;
+      gap: 15px;
+      margin-top: 15px;
+      flex-wrap: wrap;
+    }
+
+    select {
+      flex: 1;
+      min-width: 150px;
+      padding: 13px;
+      border-radius: 10px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: white;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 15px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #7c3aed, #2563eb);
+      color: white;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    #result {
+      display: none;
+      margin-top: 25px;
+      padding: 20px;
+      text-align: center;
+      background: rgba(34,197,94,0.12);
+      border: 1px solid rgba(34,197,94,0.3);
+      border-radius: 15px;
+    }
+
+    .loading {
+      color: #c4b5fd;
+      margin-top: 15px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 30px;
+      }
+
+      .generator {
+        margin: 20px 15px;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    DNL <span>AI VIDEO</span>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>Crée tes vidéos avec <span>l'IA</span></h1>
+
+  <p>
+    Transforme simplement une idée ou un texte en concept de courte vidéo.
+    DNL AI Video est ton espace de création vidéo.
+  </p>
+</section>
+
+<section class="generator">
+
+  <label for="prompt">
+    Décris la vidéo que tu veux créer
+  </label>
+
+  <textarea
+    id="prompt"
+    placeholder="Exemple : Une vidéo motivante de 15 secondes sur la réussite..."
+  ></textarea>
+
+  <div class="options">
+
+    <select id="duration">
+      <option value="10">10 secondes</option>
+      <option value="15">15 secondes</option>
+      <option value="30">30 secondes</option>
+      <option value="60">60 secondes</option>
+    </select>
+
+    <select id="format">
+      <option value="9:16">TikTok / Reels / Shorts</option>
+      <option value="16:9">YouTube</option>
+      <option value="1:1">Instagram carré</option>
+    </select>
+
+  </div>
+
+  <button onclick="generateVideo()">
+    ✨ Générer ma vidéo
+  </button>
+
+  <div id="result">
+    <h3>🎬 Projet créé !</h3>
+
+    <p id="message"></p>
+
+    <div class="loading">
+      La génération vidéo sera connectée à une API IA dans la prochaine étape.
+    </div>
+  </div>
+
+</section>
+
+<footer>
+  © 2026 DNL AI Video — Création vidéo assistée par IA
+</footer>
+
+<script>
+
+function generateVideo() {
+
+  const prompt = document.getElementById("prompt").value.trim();
+  const duration = document.getElementById("duration").value;
+  const format = document.getElementById("format").value;
+
+  if (prompt === "") {
+    alert("Écris d'abord une description de ta vidéo.");
+    return;
+  }
+
+  const result = document.getElementById("result");
+  const message = document.getElementById("message");
+
+  result.style.display = "block";
+
+  message.innerHTML =
+    "Ta vidéo de " +
+    duration +
+    " secondes au format " +
+    format +
+    " est prête à être générée.";
+
+  result.scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+</script>
+
+</body>
+</html>
