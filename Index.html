@@ -227,7 +227,6 @@
 </footer>
 
 <script>
-
 function generateVideo() {
 
   const prompt = document.getElementById("prompt").value.trim();
@@ -245,17 +244,15 @@ function generateVideo() {
   result.style.display = "block";
 
   message.innerHTML =
-    "Ta vidéo de " +
-    duration +
-    " secondes au format " +
-    format +
-    " est prête à être générée.";
+    "🎬 Projet vidéo créé !<br><br>" +
+    "Description : " + prompt + "<br>" +
+    "Durée : " + duration + " secondes<br>" +
+    "Format : " + format;
 
   result.scrollIntoView({
     behavior: "smooth"
   });
 }
-
 </script>
 
 </body>
